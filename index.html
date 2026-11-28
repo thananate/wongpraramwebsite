@@ -58,8 +58,8 @@
                     </a>
                 </div>
             </div>
-            <div class="bg-slate-800 border-2 border-dashed border-slate-600 rounded-xl h-72 md:h-96 flex items-center justify-center overflow-hidden">
-                <img id="hero-img" src="" alt="หน้าปก" class="w-full h-full object-cover hidden">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl h-80 md:h-96 flex items-center justify-center overflow-hidden p-2">
+                <img id="hero-img" src="" alt="หน้าปก" class="w-full h-full object-contain rounded-lg hidden">
                 <div id="hero-placeholder" class="text-center p-6 text-slate-400">
                     <p class="font-heading text-lg font-semibold mb-1">[ รออัปโหลดรูปหน้าปกจากหลังบ้าน ]</p>
                 </div>
@@ -100,9 +100,7 @@
                 <h2 class="font-heading text-3xl font-bold text-slate-900 mb-3">สินค้าและบริการของเรา</h2>
                 <p class="text-slate-600">รับผลิตตามแบบ (Made to Order) และจัดชุดระบบไฮดรอลิคครบวงจร</p>
             </div>
-            <div id="services-container" class="grid md:grid-cols-3 gap-8">
-                <!-- รายการบริการจะถูกดึงจาก data.json อัตโนมัติ -->
-            </div>
+            <div id="services-container" class="grid md:grid-cols-3 gap-8"></div>
         </div>
     </section>
 
@@ -113,9 +111,7 @@
                 <h2 class="font-heading text-3xl font-bold text-slate-900 mb-3">ตัวอย่างผลงานและบรรยากาศการผลิต</h2>
                 <p class="text-slate-600">ผลงานจริงจากโรงงานและหน้างานติดตั้งของเรา</p>
             </div>
-            <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <!-- รูปแกลเลอรีจะถูกดึงจาก data.json อัตโนมัติ -->
-            </div>
+            <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
         </div>
     </section>
 
@@ -151,18 +147,15 @@
         <p>© 2026 <span id="footer-company">วงศ์พระรามเอ็นเตอร์ไพรส์</span> (www.wongpram.com) สงวนลิขสิทธิ์</p>
     </footer>
 
-    <!-- สคริปต์ดึงข้อมูลจากหลังบ้าน (data.json) มาแสดงผล -->
     <script>
         fetch('data.json?v=' + new Date().getTime())
             .then(res => res.json())
             .then(data => {
-                // ข้อมูลหลัก
                 document.getElementById('nav-company').textContent = data.company_name;
                 document.getElementById('nav-tagline').textContent = data.tagline;
                 document.getElementById('contact-company').textContent = data.company_name;
                 document.getElementById('footer-company').textContent = data.company_name;
 
-                // หน้าปก
                 document.getElementById('hero-badge').textContent = data.hero_badge;
                 document.getElementById('hero-title').textContent = data.hero_title;
                 document.getElementById('hero-desc').textContent = data.hero_desc;
@@ -173,16 +166,15 @@
                     document.getElementById('hero-placeholder').classList.add('hidden');
                 }
 
-                // สินค้าและบริการ
                 const servicesContainer = document.getElementById('services-container');
                 servicesContainer.innerHTML = '';
                 (data.services || []).forEach(item => {
                     const imgHtml = item.image 
-                        ? `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">`
+                        ? `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-contain p-2">`
                         : `<span class="text-slate-500 text-sm">[ รออัปโหลดรูปจากหลังบ้าน ]</span>`;
                     servicesContainer.innerHTML += `
                         <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
-                            <div class="h-52 bg-slate-200 flex items-center justify-center overflow-hidden">${imgHtml}</div>
+                            <div class="h-60 bg-slate-100 flex items-center justify-center overflow-hidden">${imgHtml}</div>
                             <div class="p-6">
                                 <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">${item.title}</h3>
                                 <p class="text-slate-600 text-sm leading-relaxed">${item.description}</p>
@@ -190,22 +182,20 @@
                         </div>`;
                 });
 
-                // แกลเลอรีผลงาน
                 const galleryContainer = document.getElementById('gallery-container');
                 galleryContainer.innerHTML = '';
                 (data.gallery || []).forEach(item => {
                     if (item.image) {
                         galleryContainer.innerHTML += `
                             <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-200 overflow-hidden group">
-                                <div class="h-48 overflow-hidden rounded">
-                                    <img src="${item.image}" alt="${item.caption || 'ผลงาน'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="h-64 bg-slate-50 overflow-hidden rounded flex items-center justify-center">
+                                    <img src="${item.image}" alt="${item.caption || 'ผลงาน'}" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
                                 </div>
                                 ${item.caption ? `<p class="text-xs text-slate-600 mt-2 text-center font-medium">${item.caption}</p>` : ''}
                             </div>`;
                     }
                 });
 
-                // ติดต่อเรา
                 document.getElementById('contact-address').textContent = data.address;
                 document.getElementById('contact-phone').textContent = data.phone;
                 document.getElementById('contact-line').textContent = data.line_id;
