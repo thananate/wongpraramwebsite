@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>วงศ์พระรามเอ็นเตอร์ไพรส์ | ผลิตและออกแบบกระบอกไฮดรอลิค ลิฟท์ไฮดรอลิค ประสบการณ์กว่า 40 ปี</title>
-    <meta name="description" content="วงศ์พระรามเอ็นเตอร์ไพรส์ รับผลิต ออกแบบ กระบอกไฮดรอลิค ซัพเพลท ถังต้นกำลัง ชุดกระบอกไฮดรอลิคสำหรับลิฟท์ระบบไฮดรอลิค ฝีมือคนไทย ประสบการณ์กว่า 40 ปี พร้อมบริการติดตั้งนอกสถานที่">
-    <!-- โหลดฟอนต์ภาษาไทย Sarabun และ Prompt -->
+    <title>วงศ์พระรามเอ็นเตอร์ไพรส์ | ผลิตและออกแบบกระบอกไฮดรอลิค ลิฟท์ไฮดรอลิค</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- เรียกใช้ Tailwind CSS สำหรับตกแต่งหน้าเว็บอัตโนมัติ -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { font-family: 'Sarabun', sans-serif; }
@@ -18,14 +15,14 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-    <!-- 1. แถบเมนูด้านบน (Navbar) -->
+    <!-- Navbar -->
     <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <div>
-                <a href="#" class="font-heading text-xl md:text-2xl font-bold text-amber-400 tracking-wide">
+                <a href="#" id="nav-company" class="font-heading text-xl md:text-2xl font-bold text-amber-400 tracking-wide">
                     วงศ์พระรามเอ็นเตอร์ไพรส์
                 </a>
-                <p class="text-xs text-slate-300 hidden sm:block">ผู้เชี่ยวชาญด้านระบบไฮดรอลิคและลิฟท์ไฮดรอลิค กว่า 40 ปี</p>
+                <p id="nav-tagline" class="text-xs text-slate-300 hidden sm:block">ผู้เชี่ยวชาญด้านระบบไฮดรอลิคและลิฟท์ไฮดรอลิค กว่า 40 ปี</p>
             </div>
             <nav class="hidden md:flex space-x-6 text-sm font-medium">
                 <a href="#services" class="hover:text-amber-400 transition">สินค้าและบริการ</a>
@@ -33,25 +30,24 @@
                 <a href="#gallery" class="hover:text-amber-400 transition">ผลงานที่ผ่านมา</a>
                 <a href="#contact" class="hover:text-amber-400 transition">ติดต่อเรา</a>
             </nav>
-            <!-- ปุ่มโทรด่วน (แก้เบอร์โทรตรงนี้) -->
-            <a href="tel:081XXXXXXX" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-semibold px-4 py-2 rounded-lg text-sm transition shadow">
+            <a id="nav-phone-btn" href="tel:0810000000" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-semibold px-4 py-2 rounded-lg text-sm transition shadow">
                 📞 โทรปรึกษาช่าง
             </a>
         </div>
     </header>
 
-    <!-- 2. ส่วนหน้าปกหลัก (Hero Section) -->
+    <!-- Hero Section -->
     <section class="relative bg-slate-900 text-white py-20 md:py-28">
         <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
             <div>
-                <span class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/40 text-sm font-semibold px-3 py-1 rounded-full mb-4">
+                <span id="hero-badge" class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/40 text-sm font-semibold px-3 py-1 rounded-full mb-4">
                     🇹🇭 ฝีมือคนไทย มาตรฐานอุตสาหกรรม • เปิดบริการกว่า 40 ปี
                 </span>
-                <h1 class="font-heading text-3xl md:text-5xl font-bold leading-tight mb-6">
-                    รับผลิต ออกแบบ <span class="text-amber-400">กระบอกไฮดรอลิค</span> และชุดต้นกำลังครบวงจร
+                <h1 id="hero-title" class="font-heading text-3xl md:text-5xl font-bold leading-tight mb-6">
+                    รับผลิต ออกแบบ กระบอกไฮดรอลิค และชุดต้นกำลังครบวงจร
                 </h1>
-                <p class="text-slate-300 text-lg mb-8 leading-relaxed">
-                    เชี่ยวชาญด้านกระบอกไฮดรอลิค ซัพเพลท ถังต้นกำลัง และชุดกระบอกไฮดรอลิคสำหรับลิฟท์ระบบไฮดรอลิคโดยเฉพาะ พร้อมทีมช่างติดตั้งและบริการซ่อมบำรุงนอกสถานที่ทั่วประเทศ
+                <p id="hero-desc" class="text-slate-300 text-lg mb-8 leading-relaxed">
+                    เชี่ยวชาญด้านกระบอกไฮดรอลิค ซัพเพลท ถังต้นกำลัง และชุดกระบอกไฮดรอลิคสำหรับลิฟท์ระบบไฮดรอลิคโดยเฉพาะ พร้อมทีมช่างติดตั้งและบริการซ่อมบำรุงนอกสถานที่
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-bold px-6 py-3.5 rounded-lg shadow-lg transition">
@@ -62,19 +58,16 @@
                     </a>
                 </div>
             </div>
-            <!-- พื้นที่ใส่รูปหน้าปกหลัก -->
             <div class="bg-slate-800 border-2 border-dashed border-slate-600 rounded-xl h-72 md:h-96 flex items-center justify-center overflow-hidden">
-                <!-- เมื่อมีรูปแล้ว ให้เปลี่ยน src="images/hero.jpg" -->
-                <img src="images/hero.jpg" alt="โรงงานผลิตกระบอกไฮดรอลิค วงศ์พระรามเอ็นเตอร์ไพรส์" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <div class="text-center p-6 text-slate-400 hidden">
-                    <p class="font-heading text-lg font-semibold mb-1">[ พื้นที่ใส่รูปภาพหน้าปกหลัก ]</p>
-                    <p class="text-sm">นำรูปโรงงานหรือชุดกระบอกไฮดรอลิคมาตั้งชื่อไฟล์เป็น hero.jpg</p>
+                <img id="hero-img" src="" alt="หน้าปก" class="w-full h-full object-cover hidden">
+                <div id="hero-placeholder" class="text-center p-6 text-slate-400">
+                    <p class="font-heading text-lg font-semibold mb-1">[ รออัปโหลดรูปหน้าปกจากหลังบ้าน ]</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. จุดเด่น 4 ข้อ (Trust Badges) -->
+    <!-- Trust Badges -->
     <section id="about" class="py-12 bg-white border-b border-slate-200">
         <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div class="p-4">
@@ -100,110 +93,21 @@
         </div>
     </section>
 
-    <!-- 4. สินค้าและบริการหลัก (Services) -->
+    <!-- Services -->
     <section id="services" class="py-16 md:py-20">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="font-heading text-3xl font-bold text-slate-900 mb-3">สินค้าและบริการของเรา</h2>
-                <p class="text-slate-600">รับผลิตตามแบบ (Made to Order) และจัดชุดระบบไฮดรอลิคครบวงจรสำหรับงานอุตสาหกรรมและลิฟท์</p>
+                <p class="text-slate-600">รับผลิตตามแบบ (Made to Order) และจัดชุดระบบไฮดรอลิคครบวงจร</p>
             </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- บริการที่ 1 -->
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
-                    <div class="h-52 bg-slate-200 flex items-center justify-center overflow-hidden">
-                        <img src="images/cylinder.jpg" alt="กระบอกไฮดรอลิค" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="text-slate-500 text-sm hidden">[ ใส่รูป images/cylinder.jpg ]</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">กระบอกไฮดรอลิค (Hydraulic Cylinder)</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            รับผลิตและออกแบบกระบอกไฮดรอลิคทุกขนาด ตามสเปคแรงดันและระยะชักที่ต้องการ ใช้วัสดุและซีลเกรดอุตสาหกรรม ทนทานงานหนัก
-                        </p>
-                    </div>
-                </div>
-
-                <!-- บริการที่ 2 -->
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
-                    <div class="h-52 bg-slate-200 flex items-center justify-center overflow-hidden">
-                        <img src="images/powerunit.jpg" alt="ถังต้นกำลัง และ ซัพเพลท" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="text-slate-500 text-sm hidden">[ ใส่รูป images/powerunit.jpg ]</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">ถังต้นกำลัง & ซัพเพลท (Power Unit & Subplate)</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            ออกแบบและประกอบชุดถังต้นกำลังไฮดรอลิค พร้อมซัพเพลท (Subplate) และวาล์วควบคุม จัดวางระบบเป็นระเบียบ ดูแลรักษาง่าย
-                        </p>
-                    </div>
-                </div>
-
-                <!-- บริการที่ 3 -->
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
-                    <div class="h-52 bg-slate-200 flex items-center justify-center overflow-hidden">
-                        <img src="images/lift.jpg" alt="ชุดกระบอกไฮดรอลิคสำหรับลิฟท์" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <span class="text-slate-500 text-sm hidden">[ ใส่รูป images/lift.jpg ]</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">ชุดไฮดรอลิคสำหรับลิฟท์ & ติดตั้งหน้างาน</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            ผลิตชุดกระบอกไฮดรอลิคสำหรับลิฟท์ส่งของ ลิฟท์ยกรถ และลิฟท์ระบบไฮดรอลิค พร้อมบริการติดตั้ง เดินระบบ และซ่อมบำรุงนอกสถานที่
-                        </p>
-                    </div>
-                </div>
+            <div id="services-container" class="grid md:grid-cols-3 gap-8">
+                <!-- รายการบริการจะถูกดึงจาก data.json อัตโนมัติ -->
             </div>
         </div>
     </section>
 
-    <!-- 5. พื้นที่แสดงรูปภาพผลงานเพิ่มเติม (Gallery) -->
+    <!-- Gallery -->
     <section id="gallery" class="py-16 bg-slate-100 border-t border-slate-200">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="font-heading text-3xl font-bold text-slate-900 mb-3">ตัวอย่างผลงานและบรรยากาศการผลิต</h2>
-                <p class="text-slate-600">ส่วนนี้เตรียมไว้สำหรับอัปโหลดรูปภาพชิ้นงานจริงและหน้างานติดตั้งของคุณ</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-200 h-48 flex items-center justify-center text-slate-400 text-sm">รูปผลงานที่ 1</div>
-                <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-200 h-48 flex items-center justify-center text-slate-400 text-sm">รูปผลงานที่ 2</div>
-                <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-200 h-48 flex items-center justify-center text-slate-400 text-sm">รูปผลงานที่ 3</div>
-                <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-200 h-48 flex items-center justify-center text-slate-400 text-sm">รูปผลงานที่ 4</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. ส่วนติดต่อเรา (Contact Section) -->
-    <section id="contact" class="py-16 md:py-20 bg-slate-900 text-white">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="font-heading text-3xl font-bold mb-4">ติดต่อสอบถาม / ประเมินราคา</h2>
-            <p class="text-slate-300 mb-8">ส่งแบบแปลน รูปถ่ายหน้างาน หรือแจ้งสเปคกระบอกไฮดรอลิคที่ต้องการเพื่อให้ทีมช่างให้คำปรึกษาได้ทันที</p>
-            
-            <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 text-left grid md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="font-heading text-xl font-bold text-amber-400 mb-4">วงศ์พระรามเอ็นเตอร์ไพรส์</h3>
-                    <ul class="space-y-3 text-slate-300 text-sm">
-                        <li>📍 <strong>ที่ตั้ง:</strong> [ใส่ที่อยู่โรงงาน/ร้านของคุณตรงนี้]</li>
-                        <li>📞 <strong>โทรศัพท์:</strong> [ใส่เบอร์โทรศัพท์ติดต่อตรงนี้]</li>
-                        <li>💬 <strong>LINE ID:</strong> [ใส่ LINE ID หรือลิงก์ไลน์ตรงนี้]</li>
-                        <li>🕒 <strong>เวลาทำการ:</strong> จันทร์ - เสาร์ เวลา 08:00 - 17:00 น.</li>
-                    </ul>
-                </div>
-                <div class="flex flex-col justify-center space-y-4">
-                    <!-- แก้เบอร์โทรตรง tel: -->
-                    <a href="tel:081XXXXXXX" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-bold py-3.5 px-6 rounded-lg text-center transition">
-                        📞 โทรติดต่อฝ่ายขาย / ช่างเทคนิค
-                    </a>
-                    <!-- แก้ลิงก์ไลน์ตรง href -->
-                    <a href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold py-3.5 px-6 rounded-lg text-center transition">
-                        💬 แอดไลน์ส่งแบบ / รูปหน้างาน
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ส่วนท้ายเว็บ (Footer) -->
-    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-sm">
-        <p>© 2026 วงศ์พระรามเอ็นเตอร์ไพรส์ (www.wongpram.com) สงวนลิขสิทธิ์</p>
-    </footer>
-
-</body>
-</html>
+                <h2 class="font-heading text-3xl font-bold
