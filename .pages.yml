@@ -1,0 +1,68 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: homepage
+    label: แก้ไขหน้าเว็บไซต์หลัก
+    type: file
+    path: data.json
+    fields:
+      - name: company_name
+        label: ชื่อบริษัท / ร้าน
+        type: string
+      - name: tagline
+        label: คำโปรยใต้ชื่อบริษัท
+        type: string
+      - name: hero_badge
+        label: ป้ายจุดเด่นด้านบนสุด
+        type: string
+      - name: hero_title
+        label: หัวข้อใหญ่หน้าปก
+        type: string
+      - name: hero_desc
+        label: คำอธิบายหน้าปก
+        type: text
+      - name: hero_image
+        label: รูปภาพหน้าปกหลัก
+        type: image
+      - name: services
+        label: รายการสินค้าและบริการ (เพิ่ม/ลบ/เปลี่ยนรูปได้)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: ชื่อสินค้าหรือบริการ
+            type: string
+          - name: description
+            label: รายละเอียด
+            type: text
+          - name: image
+            label: รูปภาพประกอบ
+            type: image
+      - name: gallery
+        label: แกลเลอรีรูปภาพผลงาน (กดปุ่ม + เพื่อเพิ่มรูปใหม่ได้ไม่จำกัด)
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: รูปภาพผลงาน
+            type: image
+          - name: caption
+            label: คำบรรยายใต้ภาพ
+            type: string
+      - name: address
+        label: ที่อยู่ติดต่อ
+        type: text
+      - name: phone
+        label: เบอร์โทรศัพท์ติดต่อ
+        type: string
+      - name: line_id
+        label: LINE ID
+        type: string
+      - name: line_url
+        label: ลิงก์แอดไลน์ (เช่น https://line.me/ti/p/~ไอดีของคุณ)
+        type: string
+      - name: working_hours
+        label: เวลาทำการ
+        type: string
