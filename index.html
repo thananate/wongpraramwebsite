@@ -30,7 +30,7 @@
                 <a href="#gallery" class="hover:text-amber-400 transition">ผลงานที่ผ่านมา</a>
                 <a href="#contact" class="hover:text-amber-400 transition">ติดต่อเรา</a>
             </nav>
-            <a id="nav-phone-btn" href="tel:0810000000" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-semibold px-4 py-2 rounded-lg text-sm transition shadow">
+            <a id="nav-phone-btn" href="tel:024686077" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-semibold px-4 py-2 rounded-lg text-sm transition shadow">
                 📞 โทรปรึกษาช่าง
             </a>
         </div>
@@ -110,4 +110,114 @@
     <section id="gallery" class="py-16 bg-slate-100 border-t border-slate-200">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="font-heading text-3xl font-bold
+                <h2 class="font-heading text-3xl font-bold text-slate-900 mb-3">ตัวอย่างผลงานและบรรยากาศการผลิต</h2>
+                <p class="text-slate-600">ผลงานจริงจากโรงงานและหน้างานติดตั้งของเรา</p>
+            </div>
+            <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- รูปแกลเลอรีจะถูกดึงจาก data.json อัตโนมัติ -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 md:py-20 bg-slate-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="font-heading text-3xl font-bold mb-4">ติดต่อสอบถาม / ประเมินราคา</h2>
+            <p class="text-slate-300 mb-8">ส่งแบบแปลน รูปถ่ายหน้างาน หรือแจ้งสเปคกระบอกไฮดรอลิคที่ต้องการได้ทันที</p>
+            
+            <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 text-left grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 id="contact-company" class="font-heading text-xl font-bold text-amber-400 mb-4">วงศ์พระรามเอ็นเตอร์ไพรส์</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li>📍 <strong>ที่ตั้ง:</strong> <span id="contact-address">-</span></li>
+                        <li>📞 <strong>โทรศัพท์:</strong> <span id="contact-phone">-</span></li>
+                        <li>💬 <strong>LINE ID:</strong> <span id="contact-line">-</span></li>
+                        <li>🕒 <strong>เวลาทำการ:</strong> <span id="contact-hours">-</span></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col justify-center space-y-4">
+                    <a id="contact-phone-btn" href="tel:024686077" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-bold py-3.5 px-6 rounded-lg text-center transition">
+                        📞 โทรติดต่อฝ่ายขาย / ช่างเทคนิค
+                    </a>
+                    <a id="contact-line-btn" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold py-3.5 px-6 rounded-lg text-center transition">
+                        💬 แอดไลน์ส่งแบบ / รูปหน้างาน
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-sm">
+        <p>© 2026 <span id="footer-company">วงศ์พระรามเอ็นเตอร์ไพรส์</span> (www.wongpram.com) สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <!-- สคริปต์ดึงข้อมูลจากหลังบ้าน (data.json) มาแสดงผล -->
+    <script>
+        fetch('data.json?v=' + new Date().getTime())
+            .then(res => res.json())
+            .then(data => {
+                // ข้อมูลหลัก
+                document.getElementById('nav-company').textContent = data.company_name;
+                document.getElementById('nav-tagline').textContent = data.tagline;
+                document.getElementById('contact-company').textContent = data.company_name;
+                document.getElementById('footer-company').textContent = data.company_name;
+
+                // หน้าปก
+                document.getElementById('hero-badge').textContent = data.hero_badge;
+                document.getElementById('hero-title').textContent = data.hero_title;
+                document.getElementById('hero-desc').textContent = data.hero_desc;
+                if (data.hero_image) {
+                    const img = document.getElementById('hero-img');
+                    img.src = data.hero_image;
+                    img.classList.remove('hidden');
+                    document.getElementById('hero-placeholder').classList.add('hidden');
+                }
+
+                // สินค้าและบริการ
+                const servicesContainer = document.getElementById('services-container');
+                servicesContainer.innerHTML = '';
+                (data.services || []).forEach(item => {
+                    const imgHtml = item.image 
+                        ? `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">`
+                        : `<span class="text-slate-500 text-sm">[ รออัปโหลดรูปจากหลังบ้าน ]</span>`;
+                    servicesContainer.innerHTML += `
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
+                            <div class="h-52 bg-slate-200 flex items-center justify-center overflow-hidden">${imgHtml}</div>
+                            <div class="p-6">
+                                <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">${item.title}</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">${item.description}</p>
+                            </div>
+                        </div>`;
+                });
+
+                // แกลเลอรีผลงาน
+                const galleryContainer = document.getElementById('gallery-container');
+                galleryContainer.innerHTML = '';
+                (data.gallery || []).forEach(item => {
+                    if (item.image) {
+                        galleryContainer.innerHTML += `
+                            <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-200 overflow-hidden group">
+                                <div class="h-48 overflow-hidden rounded">
+                                    <img src="${item.image}" alt="${item.caption || 'ผลงาน'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                </div>
+                                ${item.caption ? `<p class="text-xs text-slate-600 mt-2 text-center font-medium">${item.caption}</p>` : ''}
+                            </div>`;
+                    }
+                });
+
+                // ติดต่อเรา
+                document.getElementById('contact-address').textContent = data.address;
+                document.getElementById('contact-phone').textContent = data.phone;
+                document.getElementById('contact-line').textContent = data.line_id;
+                document.getElementById('contact-hours').textContent = data.working_hours;
+
+                const cleanPhone = data.phone.replace(/[^0-9+]/g, '');
+                document.getElementById('nav-phone-btn').href = 'tel:' + cleanPhone;
+                document.getElementById('contact-phone-btn').href = 'tel:' + cleanPhone;
+                if (data.line_url) {
+                    document.getElementById('contact-line-btn').href = data.line_url;
+                }
+            });
+    </script>
+</body>
+</html>
