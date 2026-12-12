@@ -1,415 +1,424 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>วงศ์พระรามเอ็นเตอร์ไพรส์ | ผลิตและออกแบบกระบอกไฮดรอลิค ลิฟท์ไฮดรอลิค</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { font-family: 'Sarabun', sans-serif; }
-        h1, h2, h3, .font-heading { font-family: 'Prompt', sans-serif; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="วงศ์พระรามเอ็นเตอร์ไพรส์ รับออกแบบและผลิตกระบอกไฮดรอลิค ชุดต้นกำลัง ซัพเพลท และบริการติดตั้งซ่อมบำรุงทั่วประเทศ">
+  <title>วงศ์พระรามเอ็นเตอร์ไพรส์ | Hydraulic Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#101a30;--navy2:#172944;--blue:#14549a;--orange:#f59a00;--ink:#17243a;--muted:#68758a;--pale:#f2f6fb;--line:#dce4ef}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Sarabun",Tahoma,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+    h1,h2,h3,.brand strong,.btn{font-family:"Prompt","Sarabun",sans-serif}
+    a{color:inherit;text-decoration:none}
+
+    /* Topbar & Header */
+    .topbar{background:var(--navy);color:#fff;padding:9px 5%;font-size:13px;display:flex;gap:22px;justify-content:flex-end;flex-wrap:wrap}
+    .topbar a:hover{color:#ffb32d;text-decoration:underline}
+    header{min-height:82px;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:22px;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #0d234010}
+    .brand{display:flex;align-items:center;gap:12px;color:#123d72}
+    .logo{width:48px;height:48px;border:3px solid var(--orange);border-radius:50%;display:grid;place-items:center;font-size:25px;flex-shrink:0}
+    .brand strong{display:block;font-size:21px;line-height:1.2}
+    .brand small{font-size:11px;letter-spacing:1.4px;color:#52647b}
+    nav{display:flex;gap:24px;align-items:center;font-weight:600;font-size:15px}
+    nav a:hover{color:var(--orange)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--orange);color:#17243a;padding:12px 24px;font-weight:700;cursor:pointer;transition:.2s}
+    .btn:hover{background:#ffb32d;transform:translateY(-1px)}
+    .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .btn.outline{background:transparent;border:1.5px solid #fff;color:#fff}
+    .btn.outline:hover{background:#ffffff18}
+
+    /* Hero */
+    .hero{min-height:500px;display:flex;align-items:center;color:#fff;padding:68px 6%;background-color:var(--navy);background-image:linear-gradient(90deg,rgba(8,25,52,.96) 0%,rgba(8,25,52,.86) 48%,rgba(8,25,52,.25) 100%),url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2000&q=85');background-position:center;background-size:cover}
+    .hero-copy{max-width:660px}
+    .eyebrow{color:#ffc04d;font-weight:700;letter-spacing:1px;font-size:13px}
+    .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.22;margin:12px 0}
+    .hero h1 span{color:#ff9d00}
+    .hero p{font-size:17px;color:#e3eaf4;max-width:600px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+    /* Sections */
+    section{padding:72px 6%}
+    .section-head{text-align:center;margin:0 auto 38px;max-width:720px}
+    .section-head .eyebrow{color:#d18300}
+    .section-head h2{font-size:32px;margin:5px 0;color:#123d72}
+    .section-head p{color:var(--muted);margin:0}
+
+    /* Products & Services */
+    .products{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .product{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 8px 24px #132b4b0b;transition:.2s}
+    .product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #132b4b14}
+    .product img{width:100%;height:195px;object-fit:contain;background:#f4f7fb;padding:10px}
+    .product div{padding:18px}
+    .product h3{margin:0 0 6px;color:#123d72;font-size:18px}
+    .product p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Why Choose Us */
+    .why{background:var(--pale)}
+    .features{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .feature{padding:28px 24px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center}
+    .feature .ico{font-size:32px}
+    .feature h3{margin:10px 0 6px;color:#123d72}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Gallery */
+    .gallery-section{background:#fff;border-top:1px solid var(--line)}
+    .gallery-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .gallery-item{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;padding:10px;box-shadow:0 4px 14px #132b4b08}
+    .gallery-item img{width:100%;height:210px;object-fit:contain;background:#f8fafc;border-radius:8px}
+    .gallery-item p{margin:10px 0 2px;text-align:center;font-size:13px;color:var(--ink);font-weight:600}
+
+    /* Contact */
+    .contact{background:var(--navy);color:#fff;padding:75px 6%}
+    .contact-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+    .contact h2{font-size:34px;line-height:1.25;margin:8px 0 15px}
+    .contact-intro{color:#d5deeb;margin-bottom:20px}
+    .info-card{display:block;background:#ffffff10;border:1px solid #ffffff24;border-radius:13px;padding:15px 18px;margin:12px 0;transition:.2s}
+    a.info-card:hover{background:#ffffff1c;border-color:var(--orange);transform:translateX(3px)}
+    .info-card small{display:block;color:#b8c5d8;font-size:13px}
+    .info-card strong{font-size:17px;overflow-wrap:anywhere;color:#fff}
+    a.info-card strong{color:#ffc04d}
+
+    /* Form Card */
+    .form-card{background:#fff;color:var(--ink);border-radius:18px;padding:32px;box-shadow:0 18px 50px #0003}
+    .form-card .eyebrow{color:#c47b00}
+    .form-card h3{font-size:25px;margin:3px 0}
+    .form-card>p{color:var(--muted);font-size:14px;margin:0 0 22px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+    .chip{border:1px solid #d4dbe5;background:#fff;color:#35445a;border-radius:30px;padding:8px 14px;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;transition:.15s}
+    .chip:hover{border-color:var(--navy)}
+    .chip.active{background:var(--navy);color:#ffb52e;border-color:var(--navy)}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field.full{grid-column:1/-1}
+    label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:12px 13px;border:1px solid #ccd5e1;border-radius:9px;font:inherit;font-size:14px;outline:none;background:#fff}
+    input:focus,textarea:focus,select:focus{border-color:#3978bd;box-shadow:0 0 0 3px #3978bd18}
+    textarea{min-height:105px;resize:vertical}
+    .required{color:#dc4a3d}
+    .submit{width:100%;border-radius:10px;margin-top:18px;padding:15px;font-size:16px}
+    .status-box{display:none;margin-top:14px;padding:13px 16px;border-radius:10px;font-size:14px;font-weight:600;text-align:center}
+    .status-box.ok{display:block;background:#eaf8ef;color:#176b35;border:1px solid #bce6cb}
+    .status-box.err{display:block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
+    /* Map */
+    .map-wrap{max-width:1180px;margin:48px auto 0;background:#ffffff0d;border:1px solid #ffffff24;border-radius:16px;padding:20px}
+    .map-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+    .map-head h3{margin:0;color:#ffc04d;font-size:20px}
+    .map-head p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
+    .map-frame{width:100%;height:340px;border:0;border-radius:12px}
+
+    footer{background:#0b1425;color:#c7d2e2;text-align:center;padding:22px 5%;font-size:13px}
+
+    @media(max-width:900px){
+      nav{gap:14px;font-size:14px}
+      .contact-grid{grid-template-columns:1fr}
+      .hero{background-position:60% center}
+    }
+    @media(max-width:620px){
+      .topbar{justify-content:center;font-size:12px;gap:8px 15px}
+      header{padding:12px 5%;flex-wrap:wrap}
+      .brand strong{font-size:17px}
+      nav{order:3;width:100%;justify-content:space-between;overflow:auto;padding:6px 0;border-top:1px solid #eef2f7}
+      nav a{white-space:nowrap}
+      .header-cta{font-size:12px;padding:9px 14px}
+      .hero{min-height:460px;padding:48px 6%;background-position:65% center}
+      .hero p{font-size:15px}
+      section{padding:55px 5%}
+      .section-head h2{font-size:27px}
+      .features{grid-template-columns:1fr}
+      .contact{padding:55px 5%}
+      .contact h2{font-size:28px}
+      .form-card{padding:22px}
+      .fields{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body>
+  <div class="topbar">
+    <a href="tel:0841166010">☎ 084-116-6010</a>
+    <a href="https://line.me/ti/p/~navinelle" target="_blank" rel="noopener noreferrer">💬 LINE: navinelle</a>
+    <a href="mailto:wongpraramenterprise@gmail.com">✉ wongpraramenterprise@gmail.com</a>
+    <span>◷ จันทร์–เสาร์ 08:00–17:00 น.</span>
+  </div>
 
-    <!-- Navbar -->
-    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="shrink-0">
-                <a href="#" id="nav-company" class="font-heading text-2xl sm:text-3xl lg:text-5xl font-bold text-amber-400 tracking-wide whitespace-nowrap block">
-                    วงศ์พระรามเอ็นเตอร์ไพรส์
-                </a>
-                <p id="nav-tagline" class="text-sm lg:text-lg text-slate-300 hidden sm:block mt-1 whitespace-nowrap">ผู้เชี่ยวชาญด้านระบบไฮดรอลิคและลิฟท์ไฮดรอลิค กว่า 40 ปี</p>
-            </div>
-            <nav class="hidden md:flex space-x-6 text-sm font-medium">
-                <a href="#services" class="hover:text-amber-400 transition">สินค้าและบริการ</a>
-                <a href="#about" class="hover:text-amber-400 transition">จุดเด่นของเรา</a>
-                <a href="#gallery" class="hover:text-amber-400 transition">ผลงานที่ผ่านมา</a>
-                <a href="#contact" class="hover:text-amber-400 transition">ติดต่อเรา</a>
-            </nav>
-            <a id="nav-phone-btn" href="tel:0841166010" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-semibold px-4 py-2 rounded-lg text-sm transition shadow">
-                📞 โทรปรึกษาช่าง
-            </a>
-        </div>
-    </header>
+  <header>
+    <a class="brand" href="#home">
+      <span class="logo">⚙</span>
+      <span>
+        <strong id="nav-company">วงศ์พระรามเอ็นเตอร์ไพรส์</strong>
+        <small>WONG PRARAM ENTERPRISE</small>
+      </span>
+    </a>
+    <nav>
+      <a href="#home">หน้าแรก</a>
+      <a href="#products">สินค้าและบริการ</a>
+      <a href="#why">จุดเด่นของเรา</a>
+      <a href="#gallery" id="nav-gallery-link" style="display:none;">ผลงานที่ผ่านมา</a>
+      <a href="#contact">ติดต่อเรา</a>
+    </nav>
+    <a class="btn header-cta" href="tel:0841166010">📞 โทรปรึกษาช่าง</a>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="relative bg-slate-900 text-white py-20 md:py-28">
-        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
-            <div>
-                <span id="hero-badge" class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/40 text-sm font-semibold px-3 py-1 rounded-full mb-4">
-                    🇹🇭 ฝีมือคนไทย มาตรฐานอุตสาหกรรม • เปิดบริการกว่า 40 ปี
-                </span>
-                <h1 id="hero-title" class="font-heading text-3xl md:text-5xl font-bold leading-tight mb-6">
-                    รับผลิต ออกแบบ กระบอกไฮดรอลิค และชุดต้นกำลังครบวงจร
-                </h1>
-                <p id="hero-desc" class="text-slate-300 text-lg mb-8 leading-relaxed">
-                    เชี่ยวชาญด้านกระบอกไฮดรอลิค ซัพเพลท ถังต้นกำลัง และชุดกระบอกไฮดรอลิคสำหรับลิฟท์ระบบไฮดรอลิคโดยเฉพาะ พร้อมทีมช่างติดตั้งและบริการซ่อมบำรุงนอกสถานที่
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-bold px-6 py-3.5 rounded-lg shadow-lg transition">
-                        ขอใบเสนอราคา / สั่งผลิตตามแบบ
-                    </a>
-                    <a href="#services" class="border border-slate-500 hover:border-white text-white font-heading px-6 py-3.5 rounded-lg transition">
-                        ดูบริการของเรา
-                    </a>
-                </div>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700 rounded-xl h-80 md:h-96 flex items-center justify-center overflow-hidden p-2">
-                <img id="hero-img" src="" alt="หน้าปก" class="w-full h-full object-contain rounded-lg hidden">
-                <div id="hero-placeholder" class="text-center p-6 text-slate-400">
-                    <p class="font-heading text-lg font-semibold mb-1">[ รออัปโหลดรูปหน้าปกจากหลังบ้าน ]</p>
-                </div>
-            </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow" id="hero-badge">HYDRAULIC ENGINEERING & SOLUTIONS • กว่า 40 ปี</div>
+        <h1 id="hero-title">ออกแบบและผลิต<br><span>ระบบไฮดรอลิคครบวงจร</span></h1>
+        <p id="hero-desc">รับผลิตและออกแบบกระบอกไฮดรอลิค ซัพเพลท ถังต้นกำลัง และชุดกระบอกไฮดรอลิคสำหรับลิฟท์ พร้อมทีมช่างติดตั้งและบริการซ่อมบำรุงนอกสถานที่ทั่วประเทศ</p>
+        <div class="actions">
+          <a class="btn" href="#contact">ขอใบเสนอราคา →</a>
+          <a class="btn outline" href="#products">ดูสินค้าและบริการ</a>
         </div>
+      </div>
     </section>
 
-    <!-- Trust Badges -->
-    <section id="about" class="py-12 bg-white border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div class="p-4">
-                <div class="text-3xl font-heading font-bold text-amber-600 mb-1">40+ ปี</div>
-                <div class="font-semibold text-slate-800">ประสบการณ์ยาวนาน</div>
-                <p class="text-xs text-slate-500 mt-1">ความเชี่ยวชาญเฉพาะทางที่ลูกค้าไว้วางใจ</p>
-            </div>
-            <div class="p-4">
-                <div class="text-3xl font-heading font-bold text-amber-600 mb-1">100%</div>
-                <div class="font-semibold text-slate-800">ผลิตโดยช่างฝีมือคนไทย</div>
-                <p class="text-xs text-slate-500 mt-1">ควบคุมคุณภาพทุกขั้นตอน หาอะไหล่ง่าย</p>
-            </div>
-            <div class="p-4">
-                <div class="text-3xl font-heading font-bold text-amber-600 mb-1">Custom</div>
-                <div class="font-semibold text-slate-800">ออกแบบตามสเปคงาน</div>
-                <p class="text-xs text-slate-500 mt-1">คำนวณแรงดันและขนาดตามหน้างานจริง</p>
-            </div>
-            <div class="p-4">
-                <div class="text-3xl font-heading font-bold text-amber-600 mb-1">On-Site</div>
-                <div class="font-semibold text-slate-800">รับติดตั้งและบริการนอกสถานที่</div>
-                <p class="text-xs text-slate-500 mt-1">พร้อมทีมเซอร์วิสเข้าหน้างานรวดเร็ว</p>
-            </div>
-        </div>
+    <section id="products">
+      <div class="section-head">
+        <div class="eyebrow">OUR PRODUCTS & SERVICES</div>
+        <h2>สินค้าและบริการของเรา</h2>
+        <p>รองรับงานออกแบบ ผลิต ติดตั้ง และดูแลระบบไฮดรอลิคตามความต้องการของลูกค้า</p>
+      </div>
+      <div class="products" id="services-container">
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="งานกระบอกไฮดรอลิค">
+          <div><h3>กระบอกไฮดรอลิค</h3><p>ออกแบบและผลิตตามขนาดและลักษณะการใช้งาน</p></div>
+        </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=800&q=80" alt="ชิ้นส่วนเครื่องจักร">
+          <div><h3>ซัพเพลท (Subplate)</h3><p>ผลิตชิ้นส่วนและซัพเพลทสำหรับระบบไฮดรอลิค</p></div>
+        </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80" alt="ชุดต้นกำลัง">
+          <div><h3>ถังต้นกำลัง</h3><p>ออกแบบและประกอบชุดต้นกำลังไฮดรอลิคครบวงจร</p></div>
+        </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="งานระบบไฮดรอลิค">
+          <div><h3>ชุดกระบอกสำหรับลิฟท์</h3><p>ชุดกระบอกไฮดรอลิคสำหรับลิฟท์ระบบไฮดรอลิคโดยเฉพาะ</p></div>
+        </article>
+      </div>
     </section>
 
-    <!-- Services -->
-    <section id="services" class="py-16 md:py-20">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="font-heading text-3xl font-bold text-slate-900 mb-3">สินค้าและบริการของเรา</h2>
-                <p class="text-slate-600">รับผลิตตามแบบ (Made to Order) และจัดชุดระบบไฮดรอลิคครบวงจร</p>
-            </div>
-            <div id="services-container" class="grid md:grid-cols-3 gap-8"></div>
-        </div>
+    <section class="why" id="why">
+      <div class="section-head">
+        <div class="eyebrow">WHY CHOOSE US</div>
+        <h2>บริการที่ลูกค้ามั่นใจได้</h2>
+        <p>ดูแลตั้งแต่การให้คำปรึกษา ออกแบบ ผลิต ไปจนถึงบริการหลังการขาย</p>
+      </div>
+      <div class="features">
+        <article class="feature"><div class="ico">⚙️</div><h3>ออกแบบตามความต้องการ</h3><p>คำนวณแรงดันและขนาดตามลักษณะการใช้งานจริงของแต่ละโครงการ</p></article>
+        <article class="feature"><div class="ico">🧰</div><h3>ทีมช่างผู้เชี่ยวชาญ</h3><p>ประสบการณ์กว่า 40 ปี ควบคุมคุณภาพทุกขั้นตอน หาอะไหล่ง่าย</p></article>
+        <article class="feature"><div class="ico">📍</div><h3>บริการทั่วประเทศ</h3><p>มีบริการติดตั้งและซ่อมบำรุงนอกสถานที่ทั่วประเทศไทย</p></article>
+      </div>
     </section>
 
-    <!-- Gallery -->
-    <section id="gallery" class="py-16 bg-slate-100 border-t border-slate-200">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="font-heading text-3xl font-bold text-slate-900 mb-3">ตัวอย่างผลงานและบรรยากาศการผลิต</h2>
-                <p class="text-slate-600">ผลงานจริงจากโรงงานและหน้างานติดตั้งของเรา</p>
-            </div>
-            <div id="gallery-container" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
-        </div>
+    <!-- ส่วนแกลเลอรีผลงาน (แสดงอัตโนมัติเมื่อมีรูปใน data.json) -->
+    <section class="gallery-section" id="gallery" style="display:none;">
+      <div class="section-head">
+        <div class="eyebrow">OUR PORTFOLIO</div>
+        <h2>ตัวอย่างผลงานและบรรยากาศการผลิต</h2>
+        <p>ผลงานจริงจากโรงงานและหน้างานติดตั้งของเรา</p>
+      </div>
+      <div class="gallery-grid" id="gallery-container"></div>
     </section>
 
-    <!-- Contact (Modern Split Layout + Web3Forms) -->
-    <section id="contact" class="py-16 md:py-24 bg-slate-900 text-white">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="grid lg:grid-cols-12 gap-10 items-start">
-                
-                <!-- ฝั่งซ้าย: ข้อมูลติดต่อด่วน (กดโทร / กดแอดไลน์ได้ทันที) -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <span class="inline-block text-amber-400 font-semibold text-sm tracking-wider uppercase mb-2">— ติดต่อเรา</span>
-                        <h2 class="font-heading text-3xl md:text-4xl font-bold leading-tight mb-4">
-                            ปรึกษาสเปคงานและขอใบเสนอราคา
-                        </h2>
-                        <p class="text-slate-300 text-base leading-relaxed">
-                            ทีมวิศวกรและช่างเทคนิค <span id="contact-company" class="text-white font-semibold">วงศ์พระรามเอ็นเตอร์ไพรส์</span> พร้อมให้คำปรึกษา ออกแบบ และประเมินราคาตามหน้างานจริง
-                        </p>
-                    </div>
+    <section class="contact" id="contact">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">CONTACT US</div>
+          <h2>ปรึกษาสเปกงาน<br>และขอใบเสนอราคา</h2>
+          <p class="contact-intro">ทีมวิศวกรและช่างเทคนิคของวงศ์พระรามเอ็นเตอร์ไพรส์ พร้อมให้คำปรึกษา ออกแบบ และประเมินราคาตามหน้างานจริง</p>
+          
+          <a class="info-card" href="tel:0841166010">
+            <small>โทรศัพท์ฝ่ายขาย / ช่างเทคนิค (กดเพื่อโทรออกทันที)</small>
+            <strong>☎ 084-116-6010</strong>
+          </a>
 
-                    <!-- การ์ดปุ่มกดติดต่อด่วน -->
-                    <div class="space-y-3">
-                        <!-- โทรศัพท์ -->
-                        <a id="contact-phone-btn" href="tel:0841166010" class="flex items-center gap-4 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/60 p-4 rounded-xl transition group">
-                            <div class="w-12 h-12 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl shrink-0 group-hover:bg-amber-500 group-hover:text-slate-900 transition">
-                                📞
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-400">โทรหาฝ่ายขาย / ช่างเทคนิค (กดเพื่อโทรออก)</div>
-                                <div id="contact-phone" class="font-heading text-lg font-bold text-white group-hover:text-amber-400 transition">084-116-6010</div>
-                            </div>
-                        </a>
+          <a class="info-card" href="https://line.me/ti/p/~navinelle" target="_blank" rel="noopener noreferrer">
+            <small>แอดไลน์ส่งแบบ / รูปหน้างาน (กดเพื่อแชท LINE)</small>
+            <strong>💬 LINE ID: navinelle</strong>
+          </a>
 
-                        <!-- LINE -->
-                        <a id="contact-line-btn" href="https://line.me/ti/p/~navinelle" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 p-4 rounded-xl transition group">
-                            <div class="w-12 h-12 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl shrink-0 group-hover:bg-emerald-500 group-hover:text-white transition">
-                                💬
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-400">แอดไลน์ส่งแบบ / รูปหน้างาน (กดเพื่อแชท)</div>
-                                <div id="contact-line" class="font-heading text-lg font-bold text-white group-hover:text-emerald-400 transition">ID: navinelle</div>
-                            </div>
-                        </a>
+          <a class="info-card" href="mailto:wongpraramenterprise@gmail.com">
+            <small>อีเมลสำหรับส่งเอกสารสั่งซื้อ / RFQ</small>
+            <strong>✉ wongpraramenterprise@gmail.com</strong>
+          </a>
 
-                        <!-- อีเมล -->
-                        <a href="mailto:wongpraramenterprise@gmail.com" class="flex items-center gap-4 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/60 p-4 rounded-xl transition group">
-                            <div class="w-12 h-12 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl shrink-0 group-hover:bg-sky-500 group-hover:text-white transition">
-                                ✉️
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-400">อีเมลสำหรับส่งเอกสารจัดซื้อ / RFQ</div>
-                                <div class="font-heading text-base font-semibold text-white group-hover:text-sky-400 transition break-all">wongpraramenterprise@gmail.com</div>
-                            </div>
-                        </a>
-                    </div>
+          <div class="info-card">
+            <small>ที่ตั้งโรงงาน</small>
+            <strong id="contact-address">41/131 ซอยสุขสวัสดิ์ 14/21 แขวงจอมทอง เขตจอมทอง กรุงเทพฯ 10150</strong>
+          </div>
 
-                    <!-- ที่อยู่และเวลาทำการ -->
-                    <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-4 space-y-2 text-sm text-slate-300">
-                        <p>📍 <strong>ที่ตั้งโรงงาน:</strong> <span id="contact-address">เขตบางขุนเทียน กรุงเทพมหานคร (ดูแผนที่ด้านล่าง)</span></p>
-                        <p>🕒 <strong>เวลาทำการ:</strong> <span id="contact-hours">จันทร์ - เสาร์ 08:00 - 17:00 น.</span></p>
-                    </div>
-                </div>
-
-                <!-- ฝั่งขวา: ฟอร์มติดต่อกลับ (พื้นขาวสไตล์โมเดิร์น) -->
-                <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
-                    <div class="mb-6">
-                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">• ส่งข้อความถึงทีมงาน</span>
-                        <h3 class="font-heading text-2xl font-bold text-slate-900 mt-1">ให้เราติดต่อกลับหาคุณ</h3>
-                        <p class="text-slate-500 text-sm mt-1">เลือกหัวข้อที่สนใจและกรอกข้อมูลติดต่อ ทีมงานจะรีบติดต่อกลับโดยเร็วที่สุด</p>
-                    </div>
-
-                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
-                        <!-- Web3Forms Access Key -->
-                        <input type="hidden" name="access_key" value="ba5e6a67-3e56-4222-8dc6-d888406d5fbc">
-                        <input type="hidden" name="subject" value="ลูกค้าติดต่อขอใบเสนอราคาจากหน้าเว็บไซต์ วงศ์พระรามเอ็นเตอร์ไพรส์">
-                        <input type="hidden" name="from_name" value="Wongpraram Website">
-                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-                        <!-- ปุ่มชิปเลือกหัวข้อ (เหมือนในภาพตัวอย่าง) -->
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-2">ให้เราช่วยเรื่องใด <span class="text-rose-500">*</span></label>
-                            <div class="flex flex-wrap gap-2" id="topic-chips">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="หัวข้อที่ติดต่อ" value="สั่งทำกระบอกไฮดรอลิคตามแบบ" class="peer sr-only" checked>
-                                    <span class="inline-block px-3.5 py-2 rounded-full text-xs sm:text-sm border border-slate-300 text-slate-600 peer-checked:bg-slate-900 peer-checked:text-amber-400 peer-checked:border-slate-900 font-medium transition">
-                                        สั่งทำกระบอกไฮดรอลิค
-                                    </span>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="หัวข้อที่ติดต่อ" value="ชุดต้นกำลัง / ลิฟท์ไฮดรอลิค" class="peer sr-only">
-                                    <span class="inline-block px-3.5 py-2 rounded-full text-xs sm:text-sm border border-slate-300 text-slate-600 peer-checked:bg-slate-900 peer-checked:text-amber-400 peer-checked:border-slate-900 font-medium transition">
-                                        ชุดต้นกำลัง / ลิฟท์ไฮดรอลิค
-                                    </span>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="หัวข้อที่ติดต่อ" value="ซ่อมบำรุง / บริการนอกสถานที่" class="peer sr-only">
-                                    <span class="inline-block px-3.5 py-2 rounded-full text-xs sm:text-sm border border-slate-300 text-slate-600 peer-checked:bg-slate-900 peer-checked:text-amber-400 peer-checked:border-slate-900 font-medium transition">
-                                        ซ่อมบำรุงนอกสถานที่
-                                    </span>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="หัวข้อที่ติดต่อ" value="ขอใบเสนอราคา / สอบถามทั่วไป" class="peer sr-only">
-                                    <span class="inline-block px-3.5 py-2 rounded-full text-xs sm:text-sm border border-slate-300 text-slate-600 peer-checked:bg-slate-900 peer-checked:text-amber-400 peer-checked:border-slate-900 font-medium transition">
-                                        ขอใบเสนอราคา / สอบถามทั่วไป
-                                    </span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- ชื่อ & บริษัท -->
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล <span class="text-rose-500">*</span></label>
-                                <input type="text" name="ชื่อผู้ติดต่อ" required placeholder="ระบุชื่อของคุณ"
-                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">ชื่อบริษัท / โรงงาน</label>
-                                <input type="text" name="ชื่อบริษัท" placeholder="ระบุชื่อบริษัท (ถ้ามี)"
-                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
-                            </div>
-                        </div>
-
-                        <!-- เบอร์โทร & อีเมล/LINE -->
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อกลับ <span class="text-rose-500">*</span></label>
-                                <input type="tel" name="เบอร์โทรศัพท์" required placeholder="08X-XXX-XXXX"
-                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">อีเมล หรือ LINE ID</label>
-                                <input type="text" name="อีเมลหรือไลน์" placeholder="example@company.com / ID Line"
-                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
-                            </div>
-                        </div>
-
-                        <!-- รายละเอียดงาน -->
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1">รายละเอียดสเปคงาน / ข้อความเพิ่มเติม <span class="text-rose-500">*</span></label>
-                            <textarea name="รายละเอียดงาน" rows="3" required placeholder="เช่น ขนาดกระบอก, ระยะชัก (Stroke), แรงดันใช้งาน หรืออาการที่ต้องการซ่อม..."
-                                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm"></textarea>
-                        </div>
-
-                        <!-- ปุ่มส่งข้อมูล -->
-                        <button type="submit" id="submit-btn"
-                                class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-base">
-                            <span>ส่งข้อมูลให้เจ้าหน้าที่ติดต่อกลับ</span>
-                            <span>→</span>
-                        </button>
-
-                        <!-- กล่องแจ้งเตือนสถานะการส่ง -->
-                        <div id="form-result" class="hidden p-4 rounded-xl text-sm font-medium text-center"></div>
-                    </form>
-                </div>
-
-            </div>
+          <div class="info-card">
+            <small>เวลาทำการ</small>
+            <strong id="contact-hours">จันทร์–เสาร์ เวลา 08:00–17:00 น.</strong>
+          </div>
         </div>
 
-        <!-- ส่วนแผนที่และปุ่มนำทาง (พิกัด 13.685022, 100.476932) -->
-        <div id="map" class="max-w-6xl mx-auto px-4 mt-14">
-            <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
-                    <div>
-                        <h3 class="text-xl font-bold text-amber-400">แผนที่ตั้งโรงงาน</h3>
-                        <p class="text-slate-300 text-sm">พิกัด: 13.685022, 100.476932 (กดปุ่มด้านขวาเพื่อเปิดระบบนำทางได้ทันที)</p>
-                    </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=13.685022,100.476932" target="_blank" rel="noopener noreferrer" 
-                       class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-5 py-2.5 rounded-lg transition shadow-lg shrink-0">
-                        📍 เปิดนำทาง Google Maps
-                    </a>
-                </div>
+        <form class="form-card" id="quoteForm">
+          <input type="hidden" name="access_key" value="ba5e6a67-3e56-4222-8dc6-d888406d5fbc">
+          <input type="hidden" name="subject" value="ลูกค้าติดต่อขอใบเสนอราคาจากหน้าเว็บไซต์ วงศ์พระรามเอ็นเตอร์ไพรส์">
+          <input type="hidden" name="from_name" value="Wongpraram Website">
+          <input type="checkbox" name="botcheck" style="display:none;">
 
-                <div class="w-full h-72 md:h-96 rounded-lg overflow-hidden border border-slate-600">
-                    <iframe src="https://maps.google.com/maps?q=13.685022,100.476932&hl=th&z=16&output=embed" 
-                            class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
+          <div class="eyebrow">SEND YOUR REQUEST</div>
+          <h3>ให้เราติดต่อกลับหาคุณ</h3>
+          <p>เลือกหัวข้อที่สนใจและกรอกข้อมูล ทีมงานจะได้รับรายละเอียดและติดต่อกลับโดยเร็วที่สุด</p>
+          
+          <label>ต้องการเรื่องใด <span class="required">*</span></label>
+          <div class="chips" id="serviceChips">
+            <button type="button" class="chip active" data-value="สั่งทำกระบอกไฮดรอลิค">สั่งทำกระบอกไฮดรอลิค</button>
+            <button type="button" class="chip" data-value="ชุดต้นกำลัง / ลิฟท์ไฮดรอลิค">ชุดต้นกำลัง / ลิฟท์ไฮดรอลิค</button>
+            <button type="button" class="chip" data-value="ซ่อมบำรุงนอกสถานที่">ซ่อมบำรุงนอกสถานที่</button>
+            <button type="button" class="chip" data-value="ขอใบเสนอราคา / สอบถามทั่วไป">ขอใบเสนอราคา / สอบถามทั่วไป</button>
+          </div>
+          <input type="hidden" id="service" name="หัวข้อที่ติดต่อ" value="สั่งทำกระบอกไฮดรอลิค">
+
+          <div class="fields">
+            <div class="field">
+              <label for="name">ชื่อ - นามสกุล <span class="required">*</span></label>
+              <input id="name" name="ชื่อผู้ติดต่อ" required placeholder="ระบุชื่อของคุณ">
             </div>
+            <div class="field">
+              <label for="company">ชื่อบริษัท / โรงงาน</label>
+              <input id="company" name="ชื่อบริษัท" placeholder="ระบุชื่อบริษัท (ถ้ามี)">
+            </div>
+            <div class="field">
+              <label for="phone">เบอร์โทรศัพท์ที่ติดต่อกลับ <span class="required">*</span></label>
+              <input id="phone" name="เบอร์โทรศัพท์" type="tel" required placeholder="08X-XXX-XXXX">
+            </div>
+            <div class="field">
+              <label for="email">อีเมล หรือ LINE ID</label>
+              <input id="email" name="อีเมลหรือไลน์" placeholder="example@company.com / ID Line">
+            </div>
+            <div class="field full">
+              <label for="details">รายละเอียดสเปกงาน / ข้อความเพิ่มเติม <span class="required">*</span></label>
+              <textarea id="details" name="รายละเอียดงาน" required placeholder="เช่น ขนาดกระบอก, ระยะชัก (Stroke), แรงดันใช้งาน หรืออาการที่ต้องการซ่อม..."></textarea>
+            </div>
+          </div>
+
+          <button class="btn submit" id="submitBtn" type="submit">ส่งข้อมูลให้เจ้าหน้าที่ติดต่อกลับ →</button>
+          <div class="status-box" id="statusMsg" role="status"></div>
+        </form>
+      </div>
+
+      <!-- แผนที่ตั้งโรงงาน -->
+      <div class="map-wrap" id="map">
+        <div class="map-head">
+          <div>
+            <h3>แผนที่ตั้งโรงงาน วงศ์พระรามเอ็นเตอร์ไพรส์</h3>
+            <p>พิกัด: 13.685022, 100.476932 (กดปุ่มด้านขวาเพื่อเปิดระบบนำทาง Google Maps)</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=13.685022,100.476932" target="_blank" rel="noopener noreferrer" class="btn">
+            📍 เปิดนำทาง Google Maps
+          </a>
         </div>
+        <iframe class="map-frame" src="https://maps.google.com/maps?q=13.685022,100.476932&hl=th&z=16&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
     </section>
+  </main>
 
-    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-sm">
-        <p>© 2026 <span id="footer-company">วงศ์พระรามเอ็นเตอร์ไพรส์</span> (itnextgens.com) สงวนลิขสิทธิ์</p>
-    </footer>
+  <footer>© <span id="year"></span> วงศ์พระรามเอ็นเตอร์ไพรส์ · WONG PRARAM ENTERPRISE (itnextgens.com)</footer>
 
-    <script>
-        // 1. ดึงข้อมูลจาก data.json (ถ้ามี)
-        fetch('data.json?v=' + new Date().getTime())
-            .then(res => res.json())
-            .then(data => {
-                if (data.company_name) {
-                    document.getElementById('nav-company').textContent = data.company_name;
-                    document.getElementById('contact-company').textContent = data.company_name;
-                    document.getElementById('footer-company').textContent = data.company_name;
-                }
-                if (data.tagline) document.getElementById('nav-tagline').textContent = data.tagline;
-                if (data.hero_badge) document.getElementById('hero-badge').textContent = data.hero_badge;
-                if (data.hero_title) document.getElementById('hero-title').textContent = data.hero_title;
-                if (data.hero_desc) document.getElementById('hero-desc').textContent = data.hero_desc;
-                
-                if (data.hero_image) {
-                    const img = document.getElementById('hero-img');
-                    img.src = data.hero_image;
-                    img.classList.remove('hidden');
-                    document.getElementById('hero-placeholder').classList.add('hidden');
-                }
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-                const servicesContainer = document.getElementById('services-container');
-                servicesContainer.innerHTML = '';
-                (data.services || []).forEach(item => {
-                    const imgHtml = item.image 
-                        ? `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-contain p-2">`
-                        : `<span class="text-slate-500 text-sm">[ รออัปโหลดรูปจากหลังบ้าน ]</span>`;
-                    servicesContainer.innerHTML += `
-                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
-                            <div class="h-60 bg-slate-100 flex items-center justify-center overflow-hidden">${imgHtml}</div>
-                            <div class="p-6">
-                                <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">${item.title}</h3>
-                                <p class="text-slate-600 text-sm leading-relaxed">${item.description}</p>
-                            </div>
-                        </div>`;
-                });
+    // 1. ปุ่มชิปเลือกหัวข้อ
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      document.getElementById('service').value = chip.dataset.value;
+    }));
 
-                const galleryContainer = document.getElementById('gallery-container');
-                galleryContainer.innerHTML = '';
-                (data.gallery || []).forEach(item => {
-                    if (item.image) {
-                        galleryContainer.innerHTML += `
-                            <div class="bg-white p-2 rounded-lg shadow-sm border border-slate-200 overflow-hidden group">
-                                <div class="h-64 bg-slate-50 overflow-hidden rounded flex items-center justify-center">
-                                    <img src="${item.image}" alt="${item.caption || 'ผลงาน'}" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
-                                </div>
-                                ${item.caption ? `<p class="text-xs text-slate-600 mt-2 text-center font-medium">${item.caption}</p>` : ''}
-                            </div>`;
-                    }
-                });
+    // 2. เชื่อมข้อมูลรูปภาพและสินค้าจาก data.json (Pages CMS เดิม)
+    fetch('data.json?v=' + new Date().getTime())
+      .then(res => res.json())
+      .then(data => {
+        if (data.hero_image) {
+          document.getElementById('home').style.backgroundImage =
+            `linear-gradient(90deg,rgba(8,25,52,.96) 0%,rgba(8,25,52,.86) 48%,rgba(8,25,52,.25) 100%), url('${data.hero_image}')`;
+        }
+        if (data.services && data.services.length > 0) {
+          const servicesContainer = document.getElementById('services-container');
+          servicesContainer.innerHTML = '';
+          data.services.forEach(item => {
+            const imgSrc = item.image || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80';
+            servicesContainer.innerHTML += `
+              <article class="product">
+                <img src="${imgSrc}" alt="${item.title}">
+                <div>
+                  <h3>${item.title}</h3>
+                  <p>${item.description}</p>
+                </div>
+              </article>`;
+          });
+        }
+        if (data.gallery && data.gallery.some(g => g.image)) {
+          document.getElementById('gallery').style.display = 'block';
+          document.getElementById('nav-gallery-link').style.display = 'inline';
+          const galleryContainer = document.getElementById('gallery-container');
+          galleryContainer.innerHTML = '';
+          data.gallery.forEach(item => {
+            if (item.image) {
+              galleryContainer.innerHTML += `
+                <div class="gallery-item">
+                  <img src="${item.image}" alt="${item.caption || 'ผลงาน'}">
+                  ${item.caption ? `<p>${item.caption}</p>` : ''}
+                </div>`;
+            }
+          });
+        }
+      })
+      .catch(() => console.log('Using built-in content'));
 
-                if (data.address && data.address !== '-') document.getElementById('contact-address').textContent = data.address;
-                if (data.working_hours && data.working_hours !== '-') document.getElementById('contact-hours').textContent = data.working_hours;
-                
-                // อัปเดตเบอร์โทรและ LINE จาก data.json เฉพาะเมื่อมีการกรอกค่าจริงไว้ (ไม่ทับค่าเริ่มต้นด้วย -)
-                if (data.phone && data.phone !== '-') {
-                    document.getElementById('contact-phone').textContent = data.phone;
-                    const cleanPhone = data.phone.replace(/[^0-9+]/g, '');
-                    document.getElementById('nav-phone-btn').href = 'tel:' + cleanPhone;
-                    document.getElementById('contact-phone-btn').href = 'tel:' + cleanPhone;
-                }
-                if (data.line_id && data.line_id !== '-') {
-                    document.getElementById('contact-line').textContent = 'ID: ' + data.line_id;
-                    document.getElementById('contact-line-btn').href = data.line_url || ('https://line.me/ti/p/~' + data.line_id.replace('@', ''));
-                }
-            })
-            .catch(err => console.log('Using default contact info'));
+    // 3. ส่งฟอร์มเข้าอีเมลผ่าน Web3Forms
+    const quoteForm = document.getElementById('quoteForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const submitBtn = document.getElementById('submitBtn');
 
-        // 2. ระบบส่งฟอร์มติดต่อกลับผ่าน Web3Forms (ไม่รีเฟรชหน้าเว็บ)
-        const contactForm = document.getElementById('contact-form');
-        const resultBox = document.getElementById('form-result');
-        const submitBtn = document.getElementById('submit-btn');
+    quoteForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!this.reportValidity()) return;
 
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>กำลังส่งข้อมูล...</span>';
-            resultBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังส่งข้อมูล...';
+      statusMsg.className = 'status-box';
 
-            const formData = new FormData(contactForm);
-            const object = Object.fromEntries(formData);
-            const json = JSON.stringify(object);
+      const formData = new FormData(quoteForm);
+      const json = JSON.stringify(Object.fromEntries(formData));
 
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: json
-            })
-            .then(async (response) => {
-                let res = await response.json();
-                if (response.status == 200) {
-                    resultBox.className = 'p-4 rounded-xl text-sm font-semibold text-center bg-emerald-50 text-emerald-700 border border-emerald-200';
-                    resultBox.textContent = '✅ ส่งข้อมูลเรียบร้อยแล้ว! ทีมงานจะรีบติดต่อกลับโดยเร็วที่สุดครับ';
-                    contactForm.reset();
-                } else {
-                    resultBox.className = 'p-4 rounded-xl text-sm font-semibold text-center bg-rose-50 text-rose-700 border border-rose-200';
-                    resultBox.textContent = '⚠️ เกิดข้อผิดพลาด: ' + (res.message || 'กรุณาลองใหม่อีกครั้ง หรือติดต่อผ่าน LINE');
-                }
-            })
-            .catch(error => {
-                resultBox.className = 'p-4 rounded-xl text-sm font-semibold text-center bg-rose-50 text-rose-700 border border-rose-200';
-                resultBox.textContent = '⚠️ ไม่สามารถเชื่อมต่อระบบส่งข้อความได้ กรุณากดติดต่อผ่าน LINE หรือโทรด่วนครับ';
-            })
-            .finally(() => {
-                resultBox.classList.remove('hidden');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>ส่งข้อมูลให้เจ้าหน้าที่ติดต่อกลับ</span><span>→</span>';
-            });
-        });
-    </script>
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: json
+      })
+      .then(async (res) => {
+        const result = await res.json();
+        if (res.status === 200) {
+          statusMsg.className = 'status-box ok';
+          statusMsg.textContent = '✅ ส่งข้อมูลเรียบร้อยแล้ว! ทีมงานจะรีบติดต่อกลับโดยเร็วที่สุดครับ';
+          quoteForm.reset();
+          chips.forEach((c, idx) => c.classList.toggle('active', idx === 0));
+          document.getElementById('service').value = 'สั่งทำกระบอกไฮดรอลิค';
+        } else {
+          statusMsg.className = 'status-box err';
+          statusMsg.textContent = '⚠️ ส่งข้อมูลไม่สำเร็จ: ' + (result.message || 'กรุณาติดต่อผ่าน LINE หรือโทร 084-116-6010');
+        }
+      })
+      .catch(() => {
+        statusMsg.className = 'status-box err';
+        statusMsg.textContent = '⚠️ ไม่สามารถเชื่อมต่อระบบได้ กรุณาติดต่อผ่าน LINE: navinelle หรือโทร 084-116-6010';
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'ส่งข้อมูลให้เจ้าหน้าที่ติดต่อกลับ →';
+      });
+    });
+  </script>
 </body>
 </html>
